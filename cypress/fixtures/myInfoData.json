@@ -1,0 +1,31 @@
+{
+    "username" : "Admin",
+    "password" : "admin123",
+
+    "firstName": "Zeina",
+    "middleName": "Amr",
+    "lastName": "Zein",
+
+    "employeeId" : "zi7070",
+    "otherId" : "12345678",
+
+    "driverLicenseNumber" : "507090",
+    "testField" : "12345",
+
+    "nationality" : "Egyptian",
+    "maritalStatus" : "Single",
+    "bloodType" : "B+",
+    "gender" : "Female",
+
+    "licenseExpiryDate" : {
+        "day" : "1",
+        "month" : "January",
+        "year" : "2026"
+    },
+
+    "dateOfBirth" : {
+        "day" : "1",
+        "month" : "October",
+        "year" : "2001"
+    }
+}
