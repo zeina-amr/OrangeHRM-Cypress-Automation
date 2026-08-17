@@ -10,24 +10,38 @@ Before(()=>{
     })
 })
 
-Then('user navigates to my Info', ()=> {
+
+When('user navigates to My Info', ()=> {
     myInfoPage.clickMyInfo();
 })
 
 
-Then('user clears all fields', ()=> {
-    myInfoPage.clearAllFields();
-})
-
-Then('user updates the personal details', ()=> {
+When('user updates the personal details', ()=> {
     myInfoPage.updatePersonalDetails(testData);
 })
+
 
 Then('user saves the new data', ()=> {
     myInfoPage.clickSave();
     myInfoPage.verifyNewPersonalDetails(testData);
 });
 
-Then('user deletes record attachment', ()=> {
-   myInfoPage.deleteAttachment();
-})
+
+When('user uploads an attachment', () => {
+    myInfoPage.uploadAttachment();
+});
+
+
+Then('user verifies the attachment', () => {
+    myInfoPage.verifyAttachment();
+});
+
+
+Then('user deletes record attachment', () => {
+    myInfoPage.deleteAttachment();
+});
+
+
+Then('user verifies the attachment is removed', () => {
+    myInfoPage.verifyAttachmentRemoved();
+});

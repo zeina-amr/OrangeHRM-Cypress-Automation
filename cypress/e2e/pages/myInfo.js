@@ -1,129 +1,120 @@
 class MyInfoPage {
 
-    clickMyInfo(){
-        cy.contains('span', "My Info").click()
-    }
+elements = {
+    myInfoTab: () => cy.contains('span', 'My Info'),
 
+    firstName: () => cy.get('input[name="firstName"]'),
+    middleName: () => cy.get('input[name="middleName"]'),
+    lastName: () => cy.get('input[name="lastName"]'),
 
-    clearAllFields(){
-        cy.get('input[name="firstName"]')
-          .clear()
-
-        cy.get('input[name="middleName"]')
-          .clear()
-
-        cy.get('input[name="lastName"]')
-          .clear()
-
+    employeeId: () =>
         cy.contains('label', 'Employee Id')
-          .parents('.oxd-input-group')
-          .find('input')
-          .clear()
+            .parents('.oxd-input-group')
+            .find('input'),
 
+    otherId: () =>
         cy.contains('label', 'Other Id')
-          .parents('.oxd-input-group')
-          .find('input')
-          .clear()
+            .parents('.oxd-input-group')
+            .find('input'),
 
+    driverLicenseNumber: () =>
         cy.contains('label', "Driver's License Number")
-          .parents('.oxd-input-group')
-          .find('input')
-          .clear()
+            .parents('.oxd-input-group')
+            .find('input'),
 
+    testField: () =>
         cy.contains('label', 'Test_Field')
-          .parents('.oxd-input-group')
-          .find('input')
-          .clear();
+            .parents('.oxd-input-group')
+            .find('input'),
+
+    genderOptions: () => cy.get('.oxd-radio-wrapper'),
+    dateInputs: () => cy.get('.oxd-date-input'),
+    monthSelector: () => cy.get('.oxd-calendar-selector-month'),
+    yearSelector: () => cy.get('.oxd-calendar-selector-year'),
+    calendarDropdown: () => cy.get('.oxd-calendar-dropdown'),
+    calendarDays: () => cy.get('.oxd-calendar-date'),
+    dropdownOptions: () => cy.get('.oxd-select-dropdown'),
+    saveButtons: () => cy.contains('button', 'Save'),
+    toast: () => cy.get('.oxd-toast'),
+
+   addAttachmentButton: () => cy.contains('button', 'Add'),
+   attachmentFile: () => cy.get('input.oxd-file-input'),
+   attachmentForm: () => cy.get('.orangehrm-attachment').find('form'),
+   attachmentSaveButton: () => cy.get('.orangehrm-attachment').find('form').find('button[type="submit"]'),
+   attachmentRow: () => cy.contains('.oxd-table-row', 'uploadAttachment.txt'),
+   attachmentDeleteButton: () => cy.contains('.oxd-table-row', 'uploadAttachment.txt').find('.bi-trash'),
+   confirmDelete: () => cy.contains('button', 'Yes, Delete')
+}
+
+
+
+ clickMyInfo(){
+         this.elements.myInfoTab().click()
+    }
+  
+
+updateAllFields(data){
+        this.elements.firstName().clear().type(data.firstName);
+        this.elements.middleName().clear().type(data.middleName);
+        this.elements.lastName().clear().type(data.lastName);
+
+        this.elements.employeeId().clear().type(data.employeeId);
+        this.elements.otherId().clear().type(data.otherId);
+
+        this.elements.driverLicenseNumber().clear().type(data.driverLicenseNumber);
+        this.elements.testField().clear().type(data.testField);
     }
 
 
-    updateNames(data){
 
-        cy.get('input[name="firstName"]')
-          .type(data.firstName)
+selectDropdown(label, value){
 
-        cy.get('input[name="middleName"]')
-          .type(data.middleName)
+    cy.contains('label', label)
+        .parents('.oxd-input-group')
+        .find('.oxd-select-text')
+        .click();
 
-        cy.get('input[name="lastName"]')
-          .type(data.lastName)
-    }
+    this.elements.dropdownOptions()
+        .contains(value)
+        .click();
+}
 
 
-    updateEmployeeDetails(data) {
-
-        cy.contains('label', 'Employee Id')
-          .parents('.oxd-input-group')
-          .find('input')
-          .type(data.employeeId)
-
-        cy.contains('label', 'Other Id')
-          .parents('.oxd-input-group')
-          .find('input')
-          .type(data.otherId)
-
-        cy.contains('label', "Driver's License Number")
-          .parents('.oxd-input-group')
-          .find('input')
-          .type(data.driverLicenseNumber)
-
-        cy.contains('label', 'Test_Field')
-          .parents('.oxd-input-group')
-          .find('input')
-          .type(data.testField)
-
+selectGender(gender){
+        this.elements.genderOptions()
+            .contains(gender)
+            .click();
+        }
     
-    
-          
-    }
 
-    selectDropdown(label, value){
-        cy.contains('label', label)
-          .parents('.oxd-input-group')
-          .find('.oxd-select-text')
-          .click();
-
-        cy.get('.oxd-select-dropdown')
-          .contains(value)
-          .click();
-    }
-
-    selectGender(gender){
-        cy.get('.oxd-radio-wrapper')
-        .contains(gender)
-          .click();
-    }
-
-    selectDate(index, date){
-        cy.get('.oxd-date-input')
+selectDate(index, date){
+        this.elements.dateInputs()
           .eq(index)
           .scrollIntoView()
           .click();
 
-        cy.get('.oxd-calendar-selector-month')
-          .click();
+        this.elements.monthSelector()
+            .click();
+  
+        this.elements.calendarDropdown()
+            .contains(date.month)
+            .click();
 
-        cy.get('.oxd-calendar-dropdown')
-          .contains(date.month)
-          .click();
+        this.elements.yearSelector()
+            .click();
 
+        this.elements.calendarDropdown()
+            .contains(date.year)
+            .click();
 
-        cy.get('.oxd-calendar-selector-year')
-          .click();
-
-        cy.contains('.oxd-calendar-dropdown', date.year)
-          .click();
-
-
-        cy.contains('.oxd-calendar-date', date.day)
-          .click();
-
-    }
-
-    updatePersonalDetails(data) {
-
-    this.updateNames(data);
-    this.updateEmployeeDetails(data);
+        this.elements.calendarDays()
+            .contains(date.day)
+            .click();
+}
+        
+    
+updatePersonalDetails(data) {
+    this.updateAllFields(data);
 
     this.selectDate(0, data.licenseExpiryDate);
     this.selectDate(1, data.dateOfBirth);
@@ -136,74 +127,86 @@ class MyInfoPage {
 }
 
 clickSave() {
+    this.elements.saveButtons()
+        .first()
+        .click();
 
-    cy.contains('button', 'Save')
-      .first()
-      .click();
+    this.elements.toast()
+        .should('contain.text', 'Successfully');
 
-    cy.get('.oxd-toast')
-      .should('contain.text', 'Successfully');
+    this.elements.saveButtons()
+        .last()
+        .click();
 
-    cy.contains('button', 'Save')
-      .last()
-      .click();
-
-    cy.get('.oxd-toast')
-      .should('contain.text', 'Successfully');
+    this.elements.toast()
+        .should('contain.text', 'Successfully');
 }
 
 verifyNewPersonalDetails(data){
-    cy.get('input[name="firstName"]')
-      .should('have.value', data.firstName);
+    this.elements.firstName()
+        .should('have.value', data.firstName);
 
-    cy.get('input[name="middleName"]')
-      .should('have.value', data.middleName);
+    this.elements.middleName()
+       .should('have.value', data.middleName);
 
-    cy.get('input[name="lastName"]')
-      .should('have.value', data.lastName);
+    this.elements.lastName()
+        .should('have.value', data.lastName);
 
-    cy.contains('label', 'Employee Id')
-      .parents('.oxd-input-group')
-      .find('input')
-      .should('have.value', data.employeeId);
+    this.elements.employeeId()
+        .should('have.value', data.employeeId);
 
-    cy.contains('label', 'Other Id')
-      .parents('.oxd-input-group')
-      .find('input')
-      .should('have.value', data.otherId);
+    this.elements.otherId()
+        .should('have.value', data.otherId);
 
-    cy.contains('label', "Driver's License Number")
-      .parents('.oxd-input-group')
-      .find('input')
-      .should('have.value', data.driverLicenseNumber);
+    this.elements.driverLicenseNumber()
+        .should('have.value', data.driverLicenseNumber);
 
-    cy.contains('label', 'Test_Field')
-      .parents('.oxd-input-group')
-      .find('input')
-      .should('have.value', data.testField);
+    this.elements.testField()
+       .should('have.value', data.testField);
 
 }
 
+
+uploadAttachment() {
+    this.elements.addAttachmentButton()
+        .click();
+
+    this.elements.attachmentFile()
+        .selectFile('cypress/fixtures/uploadAttachment.txt', { force: true });
+
+    this.elements.attachmentSaveButton()
+        .click();
+
+    this.elements.toast()
+        .should('contain.text', 'Successfully');
+}
+
+
+verifyAttachment() {
+    this.elements.attachmentRow()
+        .should('be.visible');
+}
+
 deleteAttachment(){
+     this.elements.attachmentRow()
+         .should('be.visible');
 
-    cy.get('.oxd-table-card', { timeout: 15000 })
-      .should('have.length.at.least', 1);
+    this.elements.attachmentDeleteButton() 
+        .click();
+      
+    this.elements.confirmDelete()
+        .click();
+
+    this.elements.toast()
+        .should('contain.text', 'Successfully');
+}
 
 
-    cy.get('button.oxd-icon-button')
-      .find('.bi-trash')
-      .click();
-
-    cy.contains('button', 'Yes, Delete')
-      .click();
-
-    cy.get('.oxd-toast')
-      .should('contain.text', 'Successfully');
-
-     cy.contains('test.png')
+verifyAttachmentRemoved() {
+    cy.reload();
+    cy.contains('.oxd-table-row', 'uploadAttachment.txt')
       .should('not.exist');
-
-   }
+}
 
 
 }    

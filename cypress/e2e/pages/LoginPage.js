@@ -1,29 +1,28 @@
 class LoginPage {
 
-    visit(){
-        cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
+    elements = {
+        username: () => cy.get('input[name="username"]'),
+        password: () => cy.get('input[name="password"]'),
+        loginBtn: () => cy.get('button[type="submit"]')
     }
 
-
-    enterUsername(username){
-        cy.get('input[name="username"]')
-          .type(username);
+    visit() {
+        cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login');
     }
 
-
-    enterPassword(password){
-        cy.get('input[name="password"]')
-          .type(password);
+    enterUsername(username) {
+        this.elements.username().type(username);
     }
 
-    clickLogin(){
-        cy.get('button[type="submit"]')
-          .click()
+    enterPassword(password) {
+        this.elements.password().type(password);
     }
 
+    clickLogin() {
+        this.elements.loginBtn().click();
+    }
 
-
-    login(username, password){
+    login(username, password) {
         this.enterUsername(username);
         this.enterPassword(password);
         this.clickLogin();
